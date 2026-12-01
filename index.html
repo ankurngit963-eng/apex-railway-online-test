@@ -506,21 +506,20 @@ $("result").innerHTML = `
 let selectedExam = "";  
 let selectedTestMode = "";  
   
-document.querySelectorAll(".exam-btn[data-exam]").forEach(button => {  
-  button.onclick = () => {  
-    selectedExam = button.dataset.exam;  
-  
-    $("examSelection").hidden = true;  
-$("testModeSelection").hidden = true;  
-$("publishedMockTests").hidden = false;  
-  
-$("selectedExamTitle").textContent = selectedExam + " — अपना टेस्ट चुनें";  
-  
-window.loadStudentMockTests(selectedExam);  
-  
-    window.scrollTo(0, 0);  
-  };  
-});  
+document.querySelectorAll(".exam-btn[data-exam]").forEach(button => {
+  button.onclick = () => {
+    selectedExam = button.dataset.exam;
+
+    $("examSelection").hidden = true;
+    $("publishedMockTests").hidden = true;
+    $("testModeSelection").hidden = false;
+
+    $("selectedExamTitle").textContent =
+      selectedExam + " — अपना टेस्ट चुनें";
+
+    window.scrollTo(0, 0);
+  };
+});
  document.querySelectorAll(".exam-btn[data-mode]").forEach(button => {  
   button.onclick = async () => {  
     selectedTestMode = button.dataset.mode;  
